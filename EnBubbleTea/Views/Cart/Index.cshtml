@@ -1,0 +1,71 @@
+@model EnBubbleTea.Models.CartPage
+@{ ViewBag.Title = "Giỏ hàng"; }
+<section class="page-strip">
+    <div class="wrap"><p class="section-label">Đơn của bạn</p><h1>Giỏ hàng<span>.</span></h1></div>
+</section>
+<section class="wrap section-flow cart-page" aria-label="Danh sách món và tổng tiền">
+    @if (Model.Lines.Count == 0)
+    {
+        <div class="empty">
+            <h2>Giỏ hàng đang trống</h2>
+            <p>Chọn đồ uống trong thực đơn để bắt đầu.</p>
+            <a class="button" href="@Url.Action("Index", "Menu")">Chọn món <span aria-hidden="true">↗</span></a>
+        </div>
+    }
+    else
+    {
+        <div class="cart-grid">
+            <div class="cart-lines">
+                @foreach (var line in Model.Lines)
+                {
+                    <article class="cart-line" data-cart-id="@line.Drink.Id">
+                        <a href="@Url.Action("Details", "Menu", new { id = line.Drink.Id })" class="cart-photo">
+                            <img src="@Url.Content(line.Drink.ImagePath)" alt="Ảnh minh họa @line.Drink.Name" width="108" height="108" />
+                        </a>
+                        <div class="cart-line-body">
+                            <h2><a href="@Url.Action("Details", "Menu", new { id = line.Drink.Id })">@line.Drink.Name</a></h2>
+                            <p class="unit-price">@line.Drink.UnitPrice.ToString("N0") ₫ / ly</p>
+                            <div class="line-actions">
+                                @using (Html.BeginForm("Update", "Cart", FormMethod.Post, new { @class = "line-update" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@line.Drink.Id" />
+                                    <label class="sr-only" for="quantity-@line.Drink.Id">Số lượng @line.Drink.Name</label>
+                                    <input id="quantity-@line.Drink.Id" name="quantity" type="number" min="1" max="20" value="@line.Quantity" required />
+                                    <button class="text-button" type="submit">Cập nhật</button>
+                                }
+                                @using (Html.BeginForm("Remove", "Cart", FormMethod.Post))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@line.Drink.Id" />
+                                    <button class="text-button remove-button" type="submit" aria-label="Gỡ @line.Drink.Name">Gỡ món</button>
+                                }
+                            </div>
+                        </div>
+                        <strong class="money line-total">@line.Subtotal.ToString("N0") ₫</strong>
+                    </article>
+                }
+            </div>
+            <aside class="order-summary" aria-label="Tổng tiền và thanh toán">
+                <h2>Tóm tắt đơn</h2>
+                <p>@Model.ItemCount ly</p>
+                <p class="total-line"><span>Tổng tiền</span><strong class="money" id="cart-total">@Model.Total.ToString("N0") ₫</strong></p>
+                @if (Request.IsAuthenticated)
+                {
+                    using (Html.BeginForm("Checkout", "Cart", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="checkoutToken" value="@Model.CheckoutToken" />
+                        <button class="button" type="submit">Thanh toán <span class="button-arrow" aria-hidden="true">↗</span></button>
+                    }
+                }
+                else
+                {
+                    <a class="button" href="@Url.Action("Login", "Account", new { returnUrl = Url.Action("Index", "Cart") })">Đăng nhập để thanh toán <span class="button-arrow" aria-hidden="true">↗</span></a>
+                }
+                <p class="summary-note">Đây là đơn mô phỏng. Bạn không cần chuyển tiền.</p>
+            </aside>
+        </div>
+        <a class="underlined shop-again" href="@Url.Action("Index", "Menu")"><span aria-hidden="true">←</span> Chọn thêm món</a>
+    }
+</section>

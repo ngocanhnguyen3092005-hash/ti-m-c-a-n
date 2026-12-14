@@ -1,0 +1,66 @@
+@{
+    var section = Convert.ToString(ViewContext.RouteData.Values["controller"]);
+    var count = ViewBag.CartCount == null ? 0 : (int)ViewBag.CartCount;
+    var alert = TempData["Message"] ?? ViewBag.CartNotice;
+    var pageName = Convert.ToString(ViewBag.Title);
+}
+<!doctype html>
+<html lang="vi" data-type="product">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f5ef" />
+    <meta name="description" content="Thực đơn trà sữa, matcha và trà trái cây tại Én Bubble Tea." />
+    <meta property="og:title" content="Én Bubble Tea" />
+    <meta property="og:description" content="Xem thực đơn và đặt món tại Én Bubble Tea." />
+    <title>@(string.IsNullOrEmpty(pageName) ? "Én Bubble Tea" : pageName + " | Én Bubble Tea")</title>
+    <link rel="stylesheet" href="@Url.Content("~/Content/fonts/be-vietnam-pro.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/rot.css")" />
+</head>
+<body>
+    <header class="site-header nav">
+        <a class="skip-link" href="#main">Đến nội dung</a>
+        <div class="wrap header-grid">
+            <a class="brand" href="@Url.Action("Index", "Home")" aria-label="Én Bubble Tea, trang chủ">Én<span>.</span><small>Bubble Tea</small></a>
+            <nav class="primary-nav" aria-label="Điều hướng chính">
+                <a class="@(section == "Home" ? "is-current" : "")" href="@Url.Action("Index", "Home")">Trang chủ</a>
+                <a class="@(section == "Menu" ? "is-current" : "")" href="@Url.Action("Index", "Menu")">Thực đơn</a>
+            </nav>
+            <div class="account-nav">
+                @if (Request.IsAuthenticated)
+                {
+                    <a class="account-link" href="@Url.Action("Index", "Orders")">Đơn hàng</a>
+                    using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { @class = "logout-form" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button class="account-link" type="submit">Đăng xuất</button>
+                    }
+                }
+                else
+                {
+                    <a class="account-link" href="@Url.Action("Login", "Account")">Đăng nhập</a>
+                }
+                <a class="cart-link" href="@Url.Action("Index", "Cart")"><span>Giỏ hàng</span><span class="cart-count">@count</span></a>
+            </div>
+        </div>
+    </header>
+    <main id="main" tabindex="-1">
+        @if (alert != null)
+        {
+            <div class="wrap"><div class="notice" role="status">@alert</div></div>
+        }
+        @RenderBody()
+    </main>
+    <footer class="site-footer closing">
+        <div class="wrap footer-grid">
+            <a class="brand brand-footer" href="@Url.Action("Index", "Home")" aria-label="Én Bubble Tea, trang chủ">Én<span>.</span><small>Bubble Tea</small></a>
+            <nav aria-label="Điều hướng cuối trang">
+                <a href="@Url.Action("Index", "Menu")">Thực đơn</a>
+                <a href="@Url.Action("Index", "Cart")">Giỏ hàng</a>
+            </nav>
+            <a class="photo-credit" href="https://www.pexels.com/" rel="noopener noreferrer">Ảnh đồ uống qua Pexels</a>
+        </div>
+    </footer>
+    <script src="@Url.Content("~/Content/rot.js")" defer></script>
+</body>
+</html>

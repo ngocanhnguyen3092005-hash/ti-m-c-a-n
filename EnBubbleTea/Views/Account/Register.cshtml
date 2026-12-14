@@ -1,0 +1,43 @@
+@model EnBubbleTea.Models.RegisterForm
+@{ ViewBag.Title = "Đăng ký"; }
+<section class="wrap section-flow account-page">
+    <div class="account-grid">
+        <div class="account-panel">
+            <p class="section-label">Én Bubble Tea</p>
+            <h1>Đăng ký</h1>
+            <p>Tạo tài khoản để đặt món và xem lại đơn của bạn.</p>
+            @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "signin-form" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.ReturnUrl)
+                @Html.ValidationSummary(true, "", new { @class = "form-errors" })
+                <div class="field">
+                    @Html.LabelFor(m => m.DisplayName, "Tên của bạn")
+                    @Html.TextBoxFor(m => m.DisplayName, new { autocomplete = "name", maxlength = "100", required = "required" })
+                    @Html.ValidationMessageFor(m => m.DisplayName)
+                </div>
+                <div class="field">
+                    @Html.LabelFor(m => m.Email, "Email")
+                    @Html.TextBoxFor(m => m.Email, new { type = "email", autocomplete = "username", maxlength = "160", required = "required" })
+                    @Html.ValidationMessageFor(m => m.Email)
+                </div>
+                <div class="field">
+                    @Html.LabelFor(m => m.Password, "Mật khẩu")
+                    @Html.PasswordFor(m => m.Password, new { autocomplete = "new-password", minlength = "8", maxlength = "128", required = "required", aria_describedby = "password-hint" })
+                    <small id="password-hint">Ít nhất 8 ký tự.</small>
+                    @Html.ValidationMessageFor(m => m.Password)
+                </div>
+                <div class="field">
+                    @Html.LabelFor(m => m.ConfirmPassword, "Nhập lại mật khẩu")
+                    @Html.PasswordFor(m => m.ConfirmPassword, new { autocomplete = "new-password", maxlength = "128", required = "required" })
+                    @Html.ValidationMessageFor(m => m.ConfirmPassword)
+                </div>
+                <button type="submit" class="button">Tạo tài khoản</button>
+            }
+            <p class="account-switch">Đã có tài khoản? <a class="underlined" href="@Url.Action("Login", "Account", new { returnUrl = Model.ReturnUrl })">Đăng nhập</a></p>
+        </div>
+        <figure class="account-photo">
+            <img src="@Url.Content("~/Content/img/jasmine.jpg")" alt="Ly trà sữa trân châu" width="720" height="1080" />
+        </figure>
+    </div>
+</section>

@@ -1,0 +1,26 @@
+@model EnBubbleTea.Models.OrderHistory
+@{ ViewBag.Title = "Đơn hàng"; }
+<section class="page-strip">
+    <div class="wrap"><p class="section-label">Én Bubble Tea</p><h1>Đơn hàng<span>.</span></h1></div>
+</section>
+<section class="wrap section-flow history-page" aria-label="Lịch sử đơn hàng">
+    @if (Model.Receipts.Count == 0)
+    {
+        <div class="empty"><h2>Bạn chưa có đơn nào</h2><a class="button" href="@Url.Action("Index", "Menu")">Chọn món <span aria-hidden="true">↗</span></a></div>
+    }
+    else
+    {
+        <div class="history-summary"><span>@Model.Receipts.Count đơn hàng</span><span>Tổng đã thanh toán mô phỏng <strong class="money">@Model.TotalPaid.ToString("N0") ₫</strong></span></div>
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead><tr><th scope="col">Mã hóa đơn</th><th scope="col">Thời gian Việt Nam</th><th scope="col">Tổng tiền</th><th scope="col">Chi tiết</th></tr></thead>
+                <tbody>
+                    @foreach (var order in Model.Receipts)
+                    {
+                        <tr><th scope="row">@order.Number</th><td>@order.PlacedUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm")</td><td>@order.Total.ToString("N0") ₫</td><td><a class="underlined" href="@Url.Action("Invoice", "Orders", new { id = order.Id })">Xem hóa đơn</a></td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

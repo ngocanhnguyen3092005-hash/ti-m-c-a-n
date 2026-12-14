@@ -1,0 +1,31 @@
+@model EnBubbleTea.Models.Receipt
+@{ ViewBag.Title = "Hóa đơn " + Model.Number; }
+<section class="wrap section-flow receipt-page">
+    <div class="receipt">
+        <header class="receipt-header">
+            <div><p class="section-label">Én Bubble Tea</p><h1>Hóa đơn</h1></div>
+            <div class="receipt-code"><strong>@Model.Number</strong><span>Đã thanh toán mô phỏng</span></div>
+        </header>
+        <dl class="receipt-meta">
+            <div><dt>Khách hàng</dt><dd>@Model.BuyerName</dd></div>
+            <div><dt>Thời gian Việt Nam</dt><dd>@Model.PlacedUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm")</dd></div>
+        </dl>
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead><tr><th scope="col">Món</th><th scope="col">Đơn giá</th><th scope="col">SL</th><th scope="col">Thành tiền</th></tr></thead>
+                <tbody>
+                    @foreach (var line in Model.Lines.OrderBy(l => l.Id))
+                    {
+                        <tr><th scope="row">@line.DrinkName</th><td>@line.UnitPrice.ToString("N0") ₫</td><td>@line.Quantity</td><td>@line.Subtotal.ToString("N0") ₫</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="receipt-total"><span>Tổng tiền thanh toán</span><strong id="invoice-total" class="money">@Model.Total.ToString("N0") ₫</strong></p>
+        <p class="summary-note">Hóa đơn này ghi nhận lần thanh toán mô phỏng trong ứng dụng.</p>
+    </div>
+    <div class="receipt-actions">
+        <a class="button" href="@Url.Action("Index", "Orders")">Xem đơn hàng <span class="button-arrow" aria-hidden="true">↗</span></a>
+        <button type="button" class="button button-outline" data-print>In hóa đơn</button>
+    </div>
+</section>

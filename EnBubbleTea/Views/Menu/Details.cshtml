@@ -1,0 +1,25 @@
+@model EnBubbleTea.Models.Drink
+@{ ViewBag.Title = Model.Name; }
+<section class="wrap section-flow detail-page">
+    <p class="back-line"><a class="underlined" href="@Url.Action("Index", "Menu")"><span aria-hidden="true">←</span> Quay lại thực đơn</a></p>
+    <div class="detail-grid">
+        <figure class="detail-photo"><img src="@Url.Content(Model.ImagePath)" alt="Ảnh minh họa @Model.Name" width="720" height="720" /></figure>
+        <div class="detail-copy">
+            <p class="section-label">@Model.Group.Name</p>
+            <h1>@Model.Name</h1>
+            <p class="detail-price money">@Model.UnitPrice.ToString("N0") ₫</p>
+            <p class="detail-description">@Model.Description</p>
+            @using (Html.BeginForm("Add", "Cart", FormMethod.Post, new { @class = "add-form" }))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="quantity-field">
+                    <label for="quantity">Số lượng</label>
+                    <input id="quantity" name="quantity" type="number" min="1" max="20" value="1" required />
+                </div>
+                <button class="button" type="submit">Thêm vào giỏ <span class="button-arrow" aria-hidden="true">+</span></button>
+            }
+            <a class="underlined" href="@Url.Action("Index", "Cart")">Xem giỏ hàng <span aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+</section>

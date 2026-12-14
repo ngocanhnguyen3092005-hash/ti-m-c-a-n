@@ -1,0 +1,14 @@
+@model EnBubbleTea.Models.Drink
+<article class="drink-card" data-drink-id="@Model.Id">
+    <a class="drink-visual" href="@Url.Action("Details", "Menu", new { id = Model.Id })" aria-label="Xem @Model.Name">
+        <img src="@Url.Content(Model.ImagePath)" alt="Ảnh minh họa @Model.Name" width="720" height="720" loading="lazy" decoding="async" />
+    </a>
+    <div class="drink-card-body">
+        <p class="group-name">@Model.Group.Name</p>
+        <h3><a href="@Url.Action("Details", "Menu", new { id = Model.Id })">@Model.Name</a></h3>
+        <div class="drink-card-bottom">
+            <span class="money">@Model.UnitPrice.ToString("N0") ₫</span>
+            <a class="icon-link" href="@Url.Action("Details", "Menu", new { id = Model.Id })" aria-label="Xem chi tiết @Model.Name"><span aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+</article>

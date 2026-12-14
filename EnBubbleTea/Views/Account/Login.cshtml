@@ -1,0 +1,37 @@
+@model EnBubbleTea.Models.LoginForm
+@{ ViewBag.Title = "Đăng nhập"; }
+<section class="wrap section-flow account-page">
+    <div class="account-grid">
+        <div class="account-panel">
+            <p class="section-label">Én Bubble Tea</p>
+            <h1>Đăng nhập<span>.</span></h1>
+            <p>Đăng nhập để thanh toán và xem lại hóa đơn.</p>
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @class = "signin-form" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.ReturnUrl)
+                @Html.ValidationSummary(true, "", new { @class = "form-errors" })
+                <div class="field">
+                    @Html.LabelFor(m => m.Email, "Email")
+                    @Html.TextBoxFor(m => m.Email, new { type = "email", autocomplete = "username", required = "required" })
+                    @Html.ValidationMessageFor(m => m.Email)
+                </div>
+                <div class="field">
+                    @Html.LabelFor(m => m.Password, "Mật khẩu")
+                    @Html.PasswordFor(m => m.Password, new { autocomplete = "current-password", required = "required" })
+                    @Html.ValidationMessageFor(m => m.Password)
+                </div>
+                <button type="submit" class="button">Đăng nhập <span class="button-arrow" aria-hidden="true">↗</span></button>
+            }
+            <p class="account-switch">Chưa có tài khoản? <a class="underlined" href="@Url.Action("Register", "Account", new { returnUrl = Model.ReturnUrl })">Đăng ký</a></p>
+            <aside class="demo-account" aria-label="Tài khoản dùng thử">
+                <strong>Tài khoản dùng thử</strong>
+                <p>Email <code>demo@enbubbletea.test</code></p>
+                <p>Mật khẩu <code>EnDemo@2026</code></p>
+            </aside>
+        </div>
+        <figure class="account-photo">
+            <img src="@Url.Content("~/Content/img/black-sugar.jpg")" alt="Ly trà sữa cùng trân châu" width="720" height="1080" />
+        </figure>
+    </div>
+</section>

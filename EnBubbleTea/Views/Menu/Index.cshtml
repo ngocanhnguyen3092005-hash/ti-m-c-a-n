@@ -1,0 +1,43 @@
+@model EnBubbleTea.Models.MenuPage
+@{ ViewBag.Title = "Thực đơn"; }
+<section class="page-strip">
+    <div class="wrap page-strip-grid">
+        <div><p class="section-label">Én Bubble Tea</p><h1>Thực đơn</h1></div>
+        <form class="menu-search" method="get" action="@Url.Action("Index", "Menu")" role="search">
+            <label for="q">Bạn muốn tìm món nào?</label>
+            @if (Model.GroupId.HasValue)
+            {
+                <input type="hidden" name="groupId" value="@Model.GroupId.Value" />
+            }
+            <div class="search-controls">
+                <input id="q" name="q" type="search" value="@Model.Query" maxlength="80" />
+                <button class="button" type="submit">Tìm món</button>
+            </div>
+        </form>
+    </div>
+</section>
+<section class="wrap catalog" aria-labelledby="catalog-heading">
+    <div class="catalog-bar">
+        <nav aria-label="Nhóm món" class="filters">
+            <a class="@(!Model.GroupId.HasValue ? "selected" : "")" href="@Url.Action("Index", "Menu", new { q = Model.Query })">Tất cả</a>
+            @foreach (var group in Model.Groups)
+            {
+                <a class="@(Model.GroupId == group.Id ? "selected" : "")" href="@Url.Action("Index", "Menu", new { groupId = group.Id, q = Model.Query })">@group.Name</a>
+            }
+        </nav>
+        <h2 id="catalog-heading" class="result-count">@Model.Drinks.Count món</h2>
+    </div>
+    @if (Model.Drinks.Count == 0)
+    {
+        <div class="empty">Én chưa tìm thấy món này. <a href="@Url.Action("Index", "Menu")">Xem toàn bộ thực đơn.</a></div>
+    }
+    else
+    {
+        <div class="drink-grid">
+            @foreach (var drink in Model.Drinks)
+            {
+                @Html.Partial("_DrinkCard", drink)
+            }
+        </div>
+    }
+</section>

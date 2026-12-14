@@ -1,0 +1,31 @@
+@model EnBubbleTea.Models.HomePage
+<section class="hero" data-enter>
+    <div class="wrap hero-grid">
+        <div class="hero-copy">
+            <p class="hero-kicker">Trà sữa · Matcha · Trà trái cây</p>
+            <h1>Trà sữa,<br />chọn vị bạn thích<span>.</span></h1>
+            <p class="hero-lead">Thực đơn có @Model.DrinkCount món, từ trà sữa kem muối đến matcha và trà trái cây.</p>
+            <a class="button button-cream" href="@Url.Action("Index", "Menu")">Xem thực đơn <span class="button-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="hero-photo">
+            <img src="@Url.Content("~/Content/img/hero.jpg")" alt="Trà sữa Thái được rót vào ly đá và trân châu" width="1200" height="1800" fetchpriority="high" data-source="https://www.pexels.com/photo/4071422/" data-subject="Trà sữa Thái" />
+        </figure>
+    </div>
+</section>
+@if (Model.Featured.Any())
+{
+    <section class="section-flow" aria-labelledby="featured-title">
+        <div class="wrap">
+            <div class="section-heading">
+                <h2 id="featured-title">Món gợi ý</h2>
+                <a class="underlined" href="@Url.Action("Index", "Menu")">Xem tất cả món <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="drink-grid">
+                @foreach (var drink in Model.Featured)
+                {
+                    @Html.Partial("_DrinkCard", drink)
+                }
+            </div>
+        </div>
+    </section>
+}

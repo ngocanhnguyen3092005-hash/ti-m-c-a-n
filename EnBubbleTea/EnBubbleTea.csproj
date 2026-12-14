@@ -1,0 +1,72 @@
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props"
+          Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <ProjectGuid>{EC9A2ED3-8C82-4A5C-BCFE-CDBE968980A1}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace>EnBubbleTea</RootNamespace>
+    <AssemblyName>EnBubbleTea</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <OutputPath>bin\</OutputPath>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress>true</Use64BitIISExpress>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+    <DebugSymbols Condition="'$(Configuration)' == 'Debug'">true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <PackageReference Include="Microsoft.AspNet.Mvc" Version="5.3.0" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.AspNet.Razor" Version="3.3.0" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.AspNet.WebPages" Version="3.3.0" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.Web.Infrastructure" Version="2.0.0" GeneratePathProperty="true" />
+    <PackageReference Include="EntityFramework" Version="6.5.1" GeneratePathProperty="true" />
+    <Reference Include="System.Web.Mvc"><HintPath>$(PkgMicrosoft_AspNet_Mvc)\lib\net45\System.Web.Mvc.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="System.Web.Razor"><HintPath>$(PkgMicrosoft_AspNet_Razor)\lib\net45\System.Web.Razor.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="System.Web.WebPages"><HintPath>$(PkgMicrosoft_AspNet_WebPages)\lib\net45\System.Web.WebPages.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="System.Web.WebPages.Razor"><HintPath>$(PkgMicrosoft_AspNet_WebPages)\lib\net45\System.Web.WebPages.Razor.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="System.Web.WebPages.Deployment"><HintPath>$(PkgMicrosoft_AspNet_WebPages)\lib\net45\System.Web.WebPages.Deployment.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="System.Web.Helpers"><HintPath>$(PkgMicrosoft_AspNet_WebPages)\lib\net45\System.Web.Helpers.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="Microsoft.Web.Infrastructure"><HintPath>$(PkgMicrosoft_Web_Infrastructure)\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="EntityFramework"><HintPath>$(PkgEntityFramework)\lib\net45\EntityFramework.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="EntityFramework.SqlServer"><HintPath>$(PkgEntityFramework)\lib\net45\EntityFramework.SqlServer.dll</HintPath><Private>True</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="**\*.cs" Exclude="bin\**;obj\**" />
+    <EmbeddedResource Include="..\Database\Setup_2311556255.sql" LogicalName="EnBubbleTea.Database.Setup.sql" />
+    <Content Include="Global.asax;Web.config;Views\**\*;Content\**\*;Scripts\**\*" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">17.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets"
+          Condition="Exists('$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets')" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>False</AutoAssignPort>
+          <DevelopmentServerPort>5194</DevelopmentServerPort>
+          <IISUrl>http://localhost:5194/</IISUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>
